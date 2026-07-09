@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Eco de la Infancia — Materiales de Clase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bone:#DED1C1;
+    --bone-soft:#EAE1D6;
+    --paper:#F7F2EA;
+    --teal:#88A18C;
+    --teal-deep:#5E7863;
+    --steel:#7E99B4;
+    --cinnamon:#BB6F58;
+    --ink:#2E2A25;
+    --ink-soft:#6B6155;
+    --line:rgba(46,42,37,0.12);
+    --shadow: 0 10px 30px rgba(46,42,37,0.08);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Montserrat', sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(126,153,180,0.10), transparent 60%),
+      radial-gradient(1000px 500px at 100% 0%, rgba(187,111,88,0.08), transparent 55%),
+      var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond', serif;}
+
+  /* ---------- Header ---------- */
+  header.top{
+    padding:56px 24px 40px;
+    text-align:center;
+    max-width:760px;
+    margin:0 auto;
+  }
+  .eyebrow{
+    font-size:12.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--teal-deep);
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before, .eyebrow::after{
+    content:"";
+    width:22px;height:1px;
+    background:var(--teal-deep);
+    opacity:.5;
+  }
+  header.top h1{
+    font-size:clamp(34px, 5vw, 52px);
+    font-weight:600;
+    margin:18px 0 14px;
+    color:var(--ink);
+    line-height:1.08;
+  }
+  header.top h1 em{
+    font-style:italic;
+    color:var(--cinnamon);
+  }
+  header.top p{
+    color:var(--ink-soft);
+    font-size:16px;
+    max-width:520px;
+    margin:0 auto;
+  }
+
+  /* signature root/vine divider */
+  .vine{
+    display:block;
+    margin:34px auto 0;
+    width:120px;
+    height:34px;
+    opacity:.55;
+  }
+
+  /* ---------- Progress nav ---------- */
+  nav.progress{
+    position:sticky;
+    top:0;
+    z-index:40;
+    backdrop-filter: blur(10px);
+    background:rgba(247,242,234,0.86);
+    border-bottom:1px solid var(--line);
+  }
+  .progress-inner{
+    max-width:760px;
+    margin:0 auto;
+    display:flex;
+    gap:8px;
+    padding:12px 24px;
+  }
+  .progress-tab{
+    flex:1;
+    border:none;
+    background:transparent;
+    padding:10px 12px;
+    border-radius:10px;
+    cursor:pointer;
+    font-family:'Montserrat', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition:.2s;
+  }
+  .progress-tab .dot{
+    width:16px;height:16px;
+    border-radius:50%;
+    border:1.5px solid var(--ink-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-size:9px;
+    flex-shrink:0;
+  }
+  .progress-tab.active{
+    background:var(--bone);
+    color:var(--ink);
+  }
+  .progress-tab.active .dot{
+    background:var(--teal-deep);
+    border-color:var(--teal-deep);
+    color:#fff;
+  }
+  .progress-tab.done .dot{
+    background:var(--teal);
+    border-color:var(--teal);
+    color:#fff;
+  }
+
+  /* ---------- Main container ---------- */
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:44px 24px 140px;
+  }
+  section.exercise{ display:none; animation:fade .4s ease; }
+  section.exercise.active{ display:block; }
+  @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+  .ex-head{
+    margin-bottom:34px;
+  }
+  .ex-head .tag{
+    font-size:11.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--cinnamon);
+    font-weight:700;
+  }
+  .ex-head h2{
+    font-size:clamp(26px,4vw,34px);
+    font-weight:600;
+    margin:8px 0 10px;
+  }
+  .ex-head p.intro{
+    color:var(--ink-soft);
+    font-size:15px;
+    max-width:600px;
+  }
+  .ex-head .source{
+    display:inline-block;
+    margin-top:10px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+
+  /* ---------- Question card ---------- */
+  .qcard{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px 26px 24px;
+    margin-bottom:20px;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .qcard .qnum{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:15px;
+    color:var(--steel);
+    font-weight:600;
+    margin-bottom:6px;
+    display:block;
+  }
+  .qcard h3{
+    font-size:20px;
+    font-weight:500;
+    margin:0 0 14px;
+    line-height:1.35;
+    color:var(--ink);
+  }
+  .qcard.key{
+    border-color:rgba(187,111,88,0.35);
+    background:linear-gradient(180deg, #fff 0%, #FCF6F1 100%);
+  }
+  .qcard.key .qnum{ color:var(--cinnamon); }
+  .keychip{
+    display:inline-block;
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    background:var(--cinnamon);
+    color:#fff;
+    padding:3px 9px;
+    border-radius:20px;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+
+  textarea{
+    width:100%;
+    min-height:110px;
+    resize:vertical;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    font-family:'Montserrat', sans-serif;
+    font-size:14.5px;
+    color:var(--ink);
+    background:var(--paper);
+    transition:.2s;
+  }
+  textarea:focus{
+    outline:none;
+    border-color:var(--teal);
+    background:#fff;
+    box-shadow:0 0 0 3px rgba(136,161,140,0.15);
+  }
+  textarea::placeholder{ color:#B2A99C; font-style:italic; }
+
+  .example-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:12px;
+    font-size:12.5px;
+    color:var(--teal-deep);
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    padding:0;
+  }
+  .example-toggle svg{ width:12px; height:12px; transition:.2s; }
+  .example-toggle.open svg{ transform:rotate(90deg); }
+  .example-box{
+    display:none;
+    margin-top:10px;
+    padding:12px 15px;
+    background:var(--bone-soft);
+    border-left:3px solid var(--teal);
+    border-radius:6px;
+    font-size:13px;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+  .example-box.show{ display:block; }
+
+  /* ---------- Step cards (exercise 2) ---------- */
+  .step{
+    display:grid;
+    grid-template-columns:56px 1fr;
+    gap:18px;
+    margin-bottom:6px;
+  }
+  .step .rail{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .step .num{
+    width:40px;height:40px;
+    border-radius:50%;
+    background:var(--bone);
+    color:var(--ink);
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:18px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    border:1.5px solid var(--teal);
+  }
+  .step .thread{
+    width:2px;
+    flex:1;
+    background:repeating-linear-gradient(180deg, var(--line) 0 6px, transparent 6px 12px);
+    margin-top:4px;
+  }
+  .step:last-child .thread{ display:none; }
+  .step .content{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+    margin-bottom:26px;
+    box-shadow:var(--shadow);
+  }
+  .step .content h3{
+    font-size:19px;
+    margin:0 0 6px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .step .content h3 span{
+    color:var(--cinnamon);
+    font-style:italic;
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+  }
+  .step .content p.desc{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+  }
+  .step .content .prompt-label{
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.04em;
+    color:var(--teal-deep);
+    text-transform:uppercase;
+    margin-bottom:8px;
+    display:block;
+  }
+  .step.pivot .content{
+    background:linear-gradient(180deg,#fff, #F3F6F4);
+    border-color:rgba(136,161,140,0.4);
+  }
+  .step.pivot .num{
+    background:var(--teal);
+    color:#fff;
+  }
+  .quote-frame{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:16px;
+    color:var(--teal-deep);
+    background:var(--bone-soft);
+    border-radius:10px;
+    padding:14px 18px;
+    margin-bottom:12px;
+  }
+
+  /* ---------- Nav buttons between exercises ---------- */
+  .ex-nav{
+    display:flex;
+    justify-content:space-between;
+    margin-top:36px;
+    gap:12px;
+  }
+  .btn{
+    font-family:'Montserrat', sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    padding:13px 22px;
+    border-radius:10px;
+    border:1.5px solid var(--ink);
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+    transition:.2s;
+  }
+  .btn.primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn:hover{ transform:translateY(-1px); box-shadow:0 6px 16px rgba(46,42,37,0.15); }
+  .btn:disabled{ opacity:.35; cursor:default; transform:none; box-shadow:none; }
+
+  /* ---------- Footer save bar ---------- */
+  .savebar{
+    position:fixed;
+    bottom:0; left:0; right:0;
+    z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding:14px 20px;
+  }
+  .savebar-inner{
+    max-width:760px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+  }
+  .save-status{
+    font-size:12px;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:7px;
+  }
+  .save-status .pulse{
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--teal);
+  }
+  .savebar .actions{
+    display:flex;
+    gap:10px;
+  }
+  .savebar .btn{ padding:10px 18px; font-size:13px; }
+
+  /* ---------- Export document (hidden, for print) ---------- */
+  #exportDoc{ display:none; }
+
+  @media (max-width:560px){
+    .progress-tab span.label{ display:none; }
+    .step{ grid-template-columns:40px 1fr; gap:12px; }
+    .savebar .btn span.long{ display:none; }
+  }
+
+  @media print{
+    nav.progress, .savebar, .ex-nav{ display:none !important; }
+    header.top{ padding-top:0; }
+    body{ background:#fff; }
+    section.exercise{ display:block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="eyebrow">Relation Line™ · Clase 1</span>
+  <h1>El Eco de la <em>Infancia</em><br>en tus Relaciones</h1>
+  <p>Dos ejercicios para nombrar de dónde viene la herida, y trazar el mapa de tu propia sanación. Tómate tu tiempo — no hay respuestas correctas, solo las tuyas.</p>
+  <svg class="vine" viewBox="0 0 120 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 17C20 2 30 32 50 17C70 2 80 32 100 17C110 9 114 17 118 17" stroke="#BB6F58" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="20" cy="9" r="2" fill="#88A18C"/>
+    <circle cx="50" cy="17" r="2" fill="#7E99B4"/>
+    <circle cx="80" cy="26" r="2" fill="#BB6F58"/>
+  </svg>
+</header>
+
+<nav class="progress">
+  <div class="progress-inner">
+    <button class="progress-tab active" data-target="ex1" id="tab1">
+      <span class="dot">1</span><span class="label">Cuestionario de Origen</span>
+    </button>
+    <button class="progress-tab" data-target="ex2" id="tab2">
+      <span class="dot">2</span><span class="label">Hoja de Ruta</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ================= EJERCICIO 1 ================= -->
+  <section class="exercise active" id="ex1">
+    <div class="ex-head">
+      <span class="tag">Ejercicio 1 · Exploración del pasado</span>
+      <h2>Cuestionario de Origen</h2>
+      <p class="intro">Tómate un tiempo en silencio para responder con total honestidad. Nadie más leerá esto a menos que tú lo decidas.</p>
+      <span class="source">Basado en las preguntas de exploración sistémica familiar de Vienna Pharaon.</span>
+    </div>
+
+    <div class="qcard" data-q="q1">
+      <span class="qnum">Pregunta 01</span>
+      <h3>Describe a tu padre/madre (o cuidadores principales), tanto como individuos como en su papel de padres. ¿Qué admirabas de ellos, qué cuestionabas, qué te gustaba y qué no?</h3>
+      <textarea placeholder="Empieza a escribir aquí..."></textarea>
+      <button class="example-toggle" data-ex="e1">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 6l6 6-6 6"/></svg>
+        Ver un ejemplo
+      </button>
+      <div class="example-box" id="e1">"Mi madre era muy trabajadora y siempre puso comida en la mesa, eso lo admiraba. Pero también era muy crítica con mi apariencia, y nunca sentí que lo que hacía fuera suficiente para ella. Mi padre era cariñoso los fines de semana, pero casi nunca estaba presente entre semana."</div>
+    </div>
+
+    <div class="qcard" data-q="q2">
+      <span class="qnum">Pregunta 02</span>
+      <h3>¿Hay algo que te hubiera gustado que tus padres entendieran de ti? Si lo hubieran entendido, ¿qué crees que habría cambiado en tu relación con ellos?</h3>
+      <textarea placeholder="Empieza a escribir aquí..."></textarea>
+      <button class="example-toggle" data-ex="e2">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 6l6 6-6 6"/></svg>
+        Ver un ejemplo
+      </button>
+      <div class="example-box" id="e2">"Me hubiera gustado que entendieran que no necesitaba que resolvieran mis problemas, solo que me escucharan. Creo que si lo hubieran entendido, hoy no tendría tanto miedo de pedir ayuda o de mostrarme vulnerable frente a otras personas."</div>
+    </div>
+
+    <div class="qcard key" data-q="q3">
+      <span class="keychip">La pregunta clave</span>
+      <span class="qnum">Pregunta 03</span>
+      <h3>¿Qué fue lo que más quisiste de pequeña (atención, que te priorizaran, sentirte a salvo, sentir que pertenecías) y nunca llegaste a conseguir?</h3>
+      <textarea placeholder="Empieza a escribir aquí..."></textarea>
+      <button class="example-toggle" data-ex="e3">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 6l6 6-6 6"/></svg>
+        Ver un ejemplo
+      </button>
+      <div class="example-box" id="e3">"Lo que más quise fue sentir que era una prioridad. Siempre sentí que el trabajo, mis hermanos o los problemas de mis padres iban primero, y yo aprendí a no pedir nada para no ser una carga."</div>
+    </div>
+
+    <div class="qcard" data-q="q4">
+      <span class="qnum">Pregunta 04</span>
+      <h3>¿Cuál es tu recuerdo más doloroso de la infancia y cuál es tu recuerdo preferido?</h3>
+      <textarea placeholder="Empieza a escribir aquí..."></textarea>
+      <button class="example-toggle" data-ex="e4">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 6l6 6-6 6"/></svg>
+        Ver un ejemplo
+      </button>
+      <div class="example-box" id="e4">"El más doloroso: la vez que le conté a mi mamá que me sentía triste y me dijo 'no tienes de qué estar triste'. El preferido: las tardes en casa de mi abuela, donde nadie me exigía nada y solo jugábamos."</div>
+    </div>
+
+    <div class="ex-nav">
+      <button class="btn" disabled>← Anterior</button>
+      <button class="btn primary" id="toEx2">Siguiente ejercicio →</button>
+    </div>
+  </section>
+
+  <!-- ================= EJERCICIO 2 ================= -->
+  <section class="exercise" id="ex2">
+    <div class="ex-head">
+      <span class="tag">Ejercicio 2 · Tu mapa para todo el curso</span>
+      <h2>Los 4 Pasos de la Sanación de Origen</h2>
+      <p class="intro">Este será nuestro mapa durante todo el curso. Guárdalo y tenlo presente — a él volverás cada vez que sientas que te pierdes en el camino.</p>
+      <span class="source">Basado en el marco terapéutico de Vienna Pharaon.</span>
+    </div>
+
+    <div class="step">
+      <div class="rail"><div class="num">1</div><div class="thread"></div></div>
+      <div class="content">
+        <h3>Ponle <span>nombre</span></h3>
+        <p class="desc">Reconocer la herida original — sin minimizar lo que pasó ni justificar a quienes te hirieron.</p>
+        <span class="prompt-label">Tu turno</span>
+        <textarea placeholder='Ej. "Mi herida es la falta de seguridad" o "Mi herida es sentir que no valgo"...'></textarea>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="rail"><div class="num">2</div><div class="thread"></div></div>
+      <div class="content">
+        <h3>Sé <span>testigo</span></h3>
+        <p class="desc">Observa a la niña que fuiste en el pasado, desde tu perspectiva de mujer adulta hoy, notando qué sentía en los momentos donde se originó el dolor.</p>
+        <span class="prompt-label">Tu turno</span>
+        <textarea placeholder="¿Qué sentía esa niña? Descríbelo como si la estuvieras acompañando hoy..."></textarea>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="rail"><div class="num">3</div><div class="thread"></div></div>
+      <div class="content">
+        <h3>Experimenta el <span>duelo</span></h3>
+        <p class="desc">Date permiso para sentir la tristeza por aquello que no tuviste, por la niña que tuvo que adaptarse y perder su autenticidad para sobrevivir y ser amada.</p>
+        <span class="prompt-label">Tu turno</span>
+        <textarea placeholder="¿Qué es lo que hoy te permites llorar o soltar?"></textarea>
+      </div>
+    </div>
+
+    <div class="step pivot">
+      <div class="rail"><div class="num">4</div></div>
+      <div class="content">
+        <h3>Pivota <span>(cambia de rumbo)</span></h3>
+        <p class="desc">Toma la decisión consciente de introducir un nuevo comportamiento en tu presente para no repetir la historia.</p>
+        <div class="quote-frame">"Si creyera que valgo la pena (o que estoy a salvo), lo que cambiaría de mi actuación hoy sería..."</div>
+        <span class="prompt-label">Tu turno</span>
+        <textarea placeholder="Completa la frase con total honestidad..."></textarea>
+      </div>
+    </div>
+
+    <div class="ex-nav">
+      <button class="btn" id="toEx1">← Ejercicio anterior</button>
+      <button class="btn primary" id="finishBtn">Guardar y finalizar</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="savebar">
+  <div class="savebar-inner">
+    <div class="save-status"><span class="pulse"></span><span id="saveText">Tus respuestas se guardan automáticamente</span></div>
+    <div class="actions">
+      <button class="btn" id="exportBtn"><span class="long">Descargar </span>PDF</button>
+      <button class="btn" id="resetBtn">Borrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'relationline_eco_infancia_clase1';
+  const textareas = document.querySelectorAll('textarea');
+  const saveText = document.getElementById('saveText');
+
+  // assign stable ids for storage
+  let idx = 0;
+  textareas.forEach(t => { t.dataset.id = 'field_' + (idx++); });
+
+  function loadAll(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      const data = JSON.parse(raw);
+      textareas.forEach(t => { if(data[t.dataset.id]) t.value = data[t.dataset.id]; });
+    }catch(e){ console.warn('No se pudo cargar el guardado previo', e); }
+  }
+
+  function saveAll(){
+    const data = {};
+    textareas.forEach(t => { data[t.dataset.id] = t.value; });
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      saveText.textContent = 'Guardado ' + new Date().toLocaleTimeString('es-CO', {hour:'2-digit', minute:'2-digit'});
+    }catch(e){ console.warn('No se pudo guardar', e); }
+  }
+
+  let saveTimer;
+  textareas.forEach(t => {
+    t.addEventListener('input', () => {
+      clearTimeout(saveTimer);
+      saveText.textContent = 'Escribiendo...';
+      saveTimer = setTimeout(saveAll, 700);
+    });
+  });
+
+  loadAll();
+
+  // Example toggles
+  document.querySelectorAll('.example-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const box = document.getElementById(btn.dataset.ex);
+      box.classList.toggle('show');
+      btn.classList.toggle('open');
+      btn.innerHTML = (box.classList.contains('show')
+        ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 6l6 6-6 6"/></svg>Ocultar ejemplo'
+        : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 6l6 6-6 6"/></svg>Ver un ejemplo');
+    });
+  });
+
+  // Tab navigation
+  const tabs = { ex1: document.getElementById('tab1'), ex2: document.getElementById('tab2') };
+  const sections = { ex1: document.getElementById('ex1'), ex2: document.getElementById('ex2') };
+
+  function goTo(target){
+    Object.keys(sections).forEach(k => {
+      sections[k].classList.toggle('active', k === target);
+      tabs[k].classList.toggle('active', k === target);
+    });
+    if(target === 'ex2') tabs.ex1.classList.add('done');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  tabs.ex1.addEventListener('click', () => goTo('ex1'));
+  tabs.ex2.addEventListener('click', () => goTo('ex2'));
+  document.getElementById('toEx2').addEventListener('click', () => goTo('ex2'));
+  document.getElementById('toEx1').addEventListener('click', () => goTo('ex1'));
+
+  // Reset
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    if(confirm('¿Segura que quieres borrar todas tus respuestas? Esta acción no se puede deshacer.')){
+      localStorage.removeItem(STORAGE_KEY);
+      textareas.forEach(t => t.value = '');
+      saveText.textContent = 'Respuestas borradas';
+    }
+  });
+
+  document.getElementById('finishBtn').addEventListener('click', () => {
+    saveAll();
+    saveText.textContent = '¡Guardado! Puedes descargar tu PDF cuando quieras';
+  });
+
+  // Export to PDF via print
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    saveAll();
+    buildExportDoc();
+    window.print();
+  });
+
+  function buildExportDoc(){
+    let existing = document.getElementById('exportDoc');
+    if(existing) existing.remove();
+
+    const wrap = document.createElement('div');
+    wrap.id = 'exportDoc';
+    wrap.style.cssText = 'display:block; padding:40px; font-family:Montserrat, sans-serif; color:#2E2A25;';
+
+    const q = [
+      ['01', 'Describe a tu padre/madre (o cuidadores principales)...', textareas[0].value],
+      ['02', '¿Hay algo que te hubiera gustado que tus padres entendieran de ti?', textareas[1].value],
+      ['03 · Pregunta clave', '¿Qué fue lo que más quisiste de pequeña y nunca llegaste a conseguir?', textareas[2].value],
+      ['04', '¿Cuál es tu recuerdo más doloroso y tu recuerdo preferido?', textareas[3].value],
+    ];
+    const steps = [
+      ['1 · Ponle nombre', textareas[4].value],
+      ['2 · Sé testigo', textareas[5].value],
+      ['3 · Experimenta el duelo', textareas[6].value],
+      ['4 · Pivota', textareas[7].value],
+    ];
+
+    let html = `<h1 style="font-family:'Cormorant Garamond',serif;">El Eco de la Infancia en tus Relaciones</h1>
+      <p style="color:#6B6155;">Mis respuestas · ${new Date().toLocaleDateString('es-CO', {year:'numeric', month:'long', day:'numeric'})}</p>
+      <h2 style="font-family:'Cormorant Garamond',serif; margin-top:32px;">Ejercicio 1 — Cuestionario de Origen</h2>`;
+    q.forEach(([n,label,val]) => {
+      html += `<div style="margin:18px 0;"><p style="font-weight:700; margin:0 0 4px;">Pregunta ${n}</p>
+        <p style="font-style:italic; color:#6B6155; margin:0 0 8px;">${label}</p>
+        <p style="white-space:pre-wrap; margin:0; border-left:3px solid #88A18C; padding-left:12px;">${(val || '(sin respuesta)').replace(/</g,'&lt;')}</p></div>`;
+    });
+    html += `<h2 style="font-family:'Cormorant Garamond',serif; margin-top:32px;">Ejercicio 2 — Hoja de Ruta: Los 4 Pasos</h2>`;
+    steps.forEach(([label,val]) => {
+      html += `<div style="margin:18px 0;"><p style="font-weight:700; margin:0 0 8px;">${label}</p>
+        <p style="white-space:pre-wrap; margin:0; border-left:3px solid #BB6F58; padding-left:12px;">${(val || '(sin respuesta)').replace(/</g,'&lt;')}</p></div>`;
+    });
+
+    wrap.innerHTML = html;
+    document.body.appendChild(wrap);
+
+    document.querySelectorAll('header.top, nav.progress, main').forEach(el => el.style.display = 'none');
+    window.onafterprint = () => {
+      document.querySelectorAll('header.top, nav.progress, main').forEach(el => el.style.display = '');
+      wrap.remove();
+    };
+  }
+})();
+</script>
+
+</body>
+</html>
